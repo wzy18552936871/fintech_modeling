@@ -1,0 +1,51 @@
+# Python 字节码缓存
+# Python bytecode caches
+__pycache__/
+*.pyc
+*.py[cod]
+# 虚拟环境
+# Virtual environments
+.venv/
+venv/
+env/
+# 测试与静态检查缓存
+# Test and static-analysis caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+# 打包产物
+# Packaging artifacts
+*.egg-info/
+build/
+dist/
+# 本地数据与示例输出（占位文件除外）
+# Local data and example outputs (except placeholder files)
+data/*.csv
+!data/.gitkeep
+examples/output/
+examples/output/driver_project/
+# 环境变量文件（仅保留空模板）
+# Environment files (keep only the empty template)
+.env
+.env.*
+!.env.example
+# 模型与数据产物（可由脚本重新生成，不入库）
+# Model and data artifacts (regenerable by scripts; not committed)
+*.pkl
+*.joblib
+*.parquet
+# 日志与临时文件
+# Logs and temporary files
+*.log
+logs/
+*.tmp
+*.bak
+*~
+# 操作系统与编辑器文件
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

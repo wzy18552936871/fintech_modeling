@@ -1,0 +1,90 @@
+# ============================================
+# 模型参数配置 (Model Parameter Thresholds)
+# Model parameter configuration.
+# ============================================
+# Step3 建模阶段使用此配置文件
+# Step 3 (modeling) uses this configuration file.
+# 路径: config/model_param_thresholds.yaml
+# Path: config/model_param_thresholds.yaml
+
+# ---- 贝叶斯优化配置 ----
+# ---- Bayesian optimization ----
+bayesian_optimization:
+  n_runs: 5                  # 贝叶斯优化总轮数
+  # Total number of Bayesian optimization rounds.
+  init_points: 10             # 每轮初始随机采样点数（随机搜索）
+  # Initial random sample points per round (random search).
+  n_iter: 30                  # 每轮贝叶斯迭代次数（在 init_points 之后）
+  # Bayesian iterations per round (after init_points).
+  random_state: 42            # 随机种子，保证可复现
+  # Random seed, for reproducibility.
+  loss_function: "binary"     # 损失函数类型
+  # Loss function type.
+
+# ---- LightGBM 参数搜索空间 ----
+# ---- LightGBM parameter search space ----
+lgbm_search_space:
+  num_leaves:
+    min: 2
+    max: 31
+  learning_rate:
+    min: 0.01
+    max: 0.5                 # 与独立脚本 5.模型训练.py 一致
+    # Matches the standalone model-training script (step 5).
+  n_estimators:
+    min: 500
+    max: 1000
+  feature_fraction:  # 映射为 colsample_bytree
+  # Maps to colsample_bytree.
+    min: 0.4
+    max: 0.9
+  bagging_fraction:  # 映射为 subsample
+  # Maps to subsample.
+    min: 0.4
+    max: 0.95               # 独立脚本默认 (0.4,0.7)，放宽至配置范围
+    # The standalone script defaults to (0.4, 0.7); widened to the configured range.
+  min_child_samples:
+    min: 100
+    max: 256
+  reg_alpha:
+    min: 0.1
+    max: 10.0               # 与独立脚本一致
+    # Matches the standalone script.
+  reg_lambda:
+    min: 0.1
+    max: 10.0               # 与独立脚本一致
+    # Matches the standalone script.
+
+# ---- 训练数据分割 ----
+# ---- Training data split ----
+data_split:
+  oot_months_tail: 4          # 最后几个月作为 OOT 测试集
+  # Number of trailing months used as the OOT test set.
+  val_ratio: 0.3              # 训练集中划分验证集的比例
+  # Fraction of the training set held out as the validation set.
+  random_state: 42            # 数据拆分随机种子
+  # Random seed for the data split.
+
+# ---- 早期停止 ----
+# ---- Early stopping ----
+early_stopping:
+  enabled: true               # 是否启用早停
+  # Whether early stopping is enabled.
+  patience: 100               # 与独立脚本 consistent (100)
+  # Consistent with the standalone script (100).
+
+# ---- 过拟合惩罚 (独立脚本中 lgb_cv 函数使用) ----
+# ---- Overfitting penalty (used by lgb_cv in the standalone script) ----
+overfitting_penalty:
+  ks_threshold: 0.02          # KS_diff 超过此值开始惩罚
+  # Penalty starts when KS_diff exceeds this value.
+  penalty_factor: 300         # 惩罚力度系数
+  # Penalty strength coefficient.
+
+# ---- 交叉验证 ----
+# ---- Cross-validation ----
+cross_validation:
+  n_splits: 5                 # StratifiedKFold 折数
+  # Number of StratifiedKFold folds.
+  shuffle: true
+  random_state: 42

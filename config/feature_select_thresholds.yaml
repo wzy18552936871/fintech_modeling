@@ -1,0 +1,97 @@
+# ============================================
+# 特征筛选阈值配置 (Feature Selection Thresholds)
+# Feature selection threshold configuration.
+# ============================================
+# Step2 使用此配置文件 (IV 计算在 Step2 执行)
+# Step 2 uses this configuration file (IV is computed in Step 2).
+# PSI 在 Step1 执行，IV 在 Step2 执行，相关性在 Step1 执行
+# PSI is computed in Step 1, IV in Step 2, and correlation in Step 1.
+# 路径: config/feature_select_thresholds.yaml
+# Path: config/feature_select_thresholds.yaml
+
+feature_selection:
+  missing_rate_max: 0.8        # 缺失率上限，超过则判定为该条件不通过
+  # Maximum missing rate; above this limit the condition fails.
+  iv_min: 0.001                 # IV 值下限，低于此值视为弱特征
+  # Minimum IV; below this value a feature is treated as weak.
+  psi_max: 0.25                # PSI 最大值上限，超过则判定为不稳定（需 psi_filter 开关打开才生效）
+  # Maximum PSI; above this limit a feature is treated as unstable (only applies when the psi_filter switch is on).
+  corr_threshold: 0.80         # 相关性去重阈值，超过则保留 IV 高者（需 corr_filter 开关打开才生效）
+  # Correlation deduplication threshold; above it, the feature with the higher IV is kept (only applies when the corr_filter switch is on).
+  target_count: 250            # 目标特征数量（与 agent 路径 target_count 同口径）
+  # Target feature count (same definition as target_count on the agent path).
+  tolerance: 0.10              # 上下浮动比例：250 ±10% -> [225, 275]
+  # Tolerance ratio: 250 ±10% -> [225, 275].
+  feat_count_min: 225          # 目标特征数量下限 = ceil(250*0.9)（自适应调整）
+  # Lower bound of the target feature count = ceil(250*0.9) (adjusted adaptively).
+  feat_count_max: 275          # 目标特征数量上限 = floor(250*1.1)（自适应调整）
+  # Upper bound of the target feature count = floor(250*1.1) (adjusted adaptively).
+
+  # ---- 投票筛选配置 ----
+  # ---- Voting-based selection ----
+  # vote_pass_count: 每个特征需通过的票数才保留
+  # vote_pass_count: the number of votes a feature must pass to be kept.
+  # 参与投票的条件取决于 EDA 环节实际执行了哪些检查：
+  # Which conditions vote depends on which checks the EDA stage actually ran:
+  #   - missing_rate (缺失率)     <- Step1产出，总是可用
+  # - missing_rate <- produced by Step 1, always available.
+  #   - iv (信息价值)             <- Step2 自行计算
+  # - iv (information value) <- computed by Step 2 itself.
+  #   - psi (稳定性)              <- Step1产出，若未执行则默认全部通过
+  # - psi (stability) <- produced by Step 1; if not run, all features pass by default.
+  #   - corr (相关性)             <- Step1产出，若未执行则默认全部通过
+  # - corr (correlation) <- produced by Step 1; if not run, all features pass by default.
+  # 例如：4个条件都参与时 vote_pass_count=3 -> 允许一个条件不达标仍保留
+  # Example: with all 4 conditions voting, vote_pass_count=3 allows one failed condition and still keeps the feature;
+  #       vote_pass_count=4 -> 必须全部通过才保留（等价于旧版硬过滤）
+  # vote_pass_count=4 requires all conditions to pass (equivalent to the old hard filter).
+  # 注意：vote_pass_count <= 实际参与投票的条件数
+  # Note: vote_pass_count must be <= the number of conditions actually voting.
+  vote_pass_count: 3           # 投票通过门槛（>=此票数则保留）
+  # Voting threshold (kept when votes >= this value).
+
+# ---- PSI 分箱参数 ----
+# ---- PSI binning parameters ----
+psi:
+  bin_num: 10                  # PSI 分箱数
+  # Number of PSI bins.
+  bin_method: "equal_width"    # 分箱方法
+  # Binning method.
+
+# ---- IV 分箱参数 ----
+# ---- IV binning parameters ----
+iv:
+  bin_method: "equal_width"       # IV 分箱方法
+  # IV binning method.
+  positive_label: 1            # 正样本标签值
+  # Positive-class label value.
+
+# ---- 相关性分析 ----
+# ---- Correlation analysis ----
+correlation:
+  figsize:
+    width: 10                  # 热力图宽度
+    # Heatmap width.
+    height: 8                  # 热力图高度
+    # Heatmap height.
+  annot: false                 # 是否在热力图中显示数值（大量特征时关闭）
+  # Whether to annotate values in the heatmap (turn off when there are many features).
+  dpi: 150                     # 保存分辨率
+  # Resolution when saving the figure.
+  sample_size: 10000            # 特征>200时的子采样行数
+  # Rows to subsample when there are more than 200 features.
+
+# ---- 人工干预列表 ----
+# ---- Manual override lists ----
+# 以下两个列表用于 EDA 报告阅读后的人工干预输入
+# The two lists below hold manual overrides entered after reading the EDA report.
+# var_keep_list: 投票不满足标准仍强制保留的特征（业务意义强等）
+# var_keep_list: features force-kept despite failing the vote (for example, strong business meaning).
+# var_drop_list: 投票满足标准仍强制删除的特征（如合规原因、数据泄露嫌疑等）
+# var_drop_list: features force-dropped despite passing the vote (for example, compliance reasons or suspected leakage).
+# 格式：YAML 列表，留空或写 [] 表示不干预
+# Format: a YAML list; leave empty or write [] for no override.
+var_keep_list: []              # 强制保留列表
+# Force-keep list.
+var_drop_list: []              # 强制删除列表
+# Force-drop list.

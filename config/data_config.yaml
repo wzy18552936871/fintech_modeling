@@ -1,0 +1,39 @@
+## ============================================
+## 数据表配置 (Data Table Configuration)
+## Data table configuration.
+## ============================================
+## ⚠️ 此文件仅为 skill 模板占位符，实际配置从项目目录读取
+## Note: this file is only a skill-template placeholder; the actual configuration is read from the project directory.
+key_col: ''
+# label/month 必须按数据集明确指定，不做猜测；label_cols 可多列，
+# label/month must be specified explicitly for each dataset and are never guessed; label_cols may contain multiple columns,
+# 每个 label 独立筛选/训练/评估/报告，其他 label 列不进特征。
+# and each label is selected, trained, evaluated, and reported independently, with other label columns excluded from the features.
+label_cols: [p3m2, p4m2, p5m2, p6m2]
+month_col: app_date
+labels:
+  p3m2:
+    col_name: p3m2
+    description: P3M2 标签
+    positive_class: 1
+  p4m2:
+    col_name: p4m2
+    description: P4M2 标签
+    positive_class: 1
+  p5m2:
+    col_name: p5m2
+    description: P5M2 标签
+    positive_class: 1
+  p6m2:
+    col_name: p6m2
+    description: P6M2 标签
+    positive_class: 1
+data_sources: []
+
+analysis_dims:
+  month_col: app_date
+  group_by_cols:
+  - event_name
+  - tp
+  - tmpf
+drop_cols: []

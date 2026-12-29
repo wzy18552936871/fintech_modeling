@@ -1,0 +1,35 @@
+# 持续集成：在推送与拉取请求时运行测试
+# Continuous integration: run tests on push and pull request
+name: CI
+on: [push, pull_request]
+jobs:
+  # 测试任务：在多个 Python 版本上运行
+  # Test job: runs across multiple Python versions
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      # 单个版本失败不取消其他版本 / one version failing does not cancel the others
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      # 检出代码
+      # Check out the code
+      - uses: actions/checkout@v4
+      # 安装矩阵中指定的 Python 版本
+      # Set up the Python version from the matrix
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # 安装项目依赖与测试、检查工具
+      # Install project dependencies plus test and lint tools
+      - run: pip install -r requirements.txt pytest ruff
+      # 静态检查
+      # Lint check
+      - run: ruff check agent/ data/ tests/ agent_v2/ eval/ scripts/ probe_models.py verify_rag.py
+      # 生成合成示例数据
+      # Generate the synthetic example data
+      - run: python data/make_synthetic.py
+      # 运行测试套件
+      # Run the test suite
+      - run: pytest -q

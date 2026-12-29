@@ -1,0 +1,24 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__(["<p>__start__<br/>开始</p>"]):::first
+	planner("planner<br/>规划器")
+	human_confirm("human_confirm<br/>人工确认")
+	tool_executor("tool_executor<br/>工具执行器")
+	self_check("self_check<br/>自检")
+	reviewer("reviewer<br/>评审器")
+	__end__(["<p>__end__<br/>结束</p>"]):::last
+	__start__ --> planner;
+	human_confirm -.-> reviewer;
+	human_confirm -.-> tool_executor;
+	planner --> human_confirm;
+	self_check -.-> planner;
+	self_check -.-> reviewer;
+	tool_executor --> self_check;
+	reviewer --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

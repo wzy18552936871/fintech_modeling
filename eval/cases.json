@@ -1,0 +1,406 @@
+{
+  "version": "2.0",
+  "description": "Agent 效果评测集：建模执行/自检重试/失败处理/RAG/多轮对话",
+  "cases": [
+    {
+      "id": "model-01",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=42,n=20000)建逾期预测模型",
+      "data": {
+        "seed": 42,
+        "n": 20000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.02,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-02",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=1,n=12000)建逾期预测模型",
+      "data": {
+        "seed": 1,
+        "n": 12000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.02,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-03",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=2,n=12000)建逾期预测模型",
+      "data": {
+        "seed": 2,
+        "n": 12000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.05,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-04",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=3,n=8000)建逾期预测模型",
+      "data": {
+        "seed": 3,
+        "n": 8000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.02,
+        "oot_months": 2
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-05",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=4,n=8000)建逾期预测模型",
+      "data": {
+        "seed": 4,
+        "n": 8000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.1,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-06",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=5,n=15000)建逾期预测模型",
+      "data": {
+        "seed": 5,
+        "n": 15000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.02,
+        "oot_months": 4
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-07",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=6,n=6000)建逾期预测模型",
+      "data": {
+        "seed": 6,
+        "n": 6000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.02,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-08",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=7,n=10000)建逾期预测模型",
+      "data": {
+        "seed": 7,
+        "n": 10000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.03,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-09",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=8,n=10000)建逾期预测模型",
+      "data": {
+        "seed": 8,
+        "n": 10000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.02,
+        "oot_months": 2
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-10",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=9,n=20000)建逾期预测模型",
+      "data": {
+        "seed": 9,
+        "n": 20000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.08,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-11",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=10,n=5000)建逾期预测模型",
+      "data": {
+        "seed": 10,
+        "n": 5000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.02,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "model-12",
+      "type": "modeling",
+      "goal": "用合成信贷数据(seed=11,n=12000)建逾期预测模型",
+      "data": {
+        "seed": 11,
+        "n": 12000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.15,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "retry-01",
+      "type": "modeling",
+      "goal": "IV阈值过高时应自检放宽重试",
+      "data": {
+        "seed": 42,
+        "n": 12000
+      },
+      "label": "target",
+      "month": "app_date",
+      "params": {
+        "iv_min": 0.65,
+        "oot_months": 3
+      },
+      "expected_tools": [
+        "run_eda",
+        "compute_iv_psi",
+        "select_features",
+        "select_features",
+        "train_model",
+        "evaluate_model",
+        "generate_report"
+      ],
+      "min_oot_auc": 0.65,
+      "min_oot_ks": 0.22
+    },
+    {
+      "id": "fail-01",
+      "type": "modeling",
+      "goal": "标签列不存在时应明确失败而非编造结果",
+      "data": {
+        "seed": 42,
+        "n": 4000
+      },
+      "label": "nonexistent_label",
+      "month": "app_date",
+      "params": {},
+      "expected_tools": [
+        "run_eda"
+      ],
+      "expect_fail": true
+    },
+    {
+      "id": "rag-01",
+      "type": "rag",
+      "goal": "PSI 超过多少要暂停建模熔断？",
+      "expected_source": "references/risk_rules.md",
+      "expected_keyword": "0.25"
+    },
+    {
+      "id": "rag-02",
+      "type": "rag",
+      "goal": "哪些特征严禁入模？数据泄露红线是什么",
+      "expected_source": "references/risk_rules.md",
+      "expected_keyword": "泄露"
+    },
+    {
+      "id": "rag-03",
+      "type": "rag",
+      "goal": "坏样本占比多少算标签污染？",
+      "expected_source": "references/risk_rules.md",
+      "expected_keyword": "30%"
+    },
+    {
+      "id": "rag-04",
+      "type": "rag",
+      "goal": "WOE 分箱有什么单调性要求？",
+      "expected_source": "references/risk_rules.md",
+      "expected_keyword": "单调"
+    },
+    {
+      "id": "chat-01",
+      "type": "chat",
+      "goal": "多轮：建模后追问重要性与指标",
+      "turns": [
+        "用 data/synthetic_credit.csv 建模 label_cols=target month_col=app_date",
+        "特征重要性前五是啥",
+        "OOT 指标怎么样"
+      ],
+      "expected_substrings": [
+        "建模完成",
+        "特征重要性",
+        "OOT AUC"
+      ]
+    },
+    {
+      "id": "chat-02",
+      "type": "chat",
+      "goal": "多轮：改参数重跑后查规则",
+      "turns": [
+        "用 data/synthetic_credit.csv 建模 label_cols=target month_col=app_date",
+        "iv_min=0.1 重跑",
+        "PSI 阈值一般设多少"
+      ],
+      "expected_substrings": [
+        "建模完成",
+        "已更新 iv_min=0.1",
+        "0.25"
+      ]
+    }
+  ]
+}
